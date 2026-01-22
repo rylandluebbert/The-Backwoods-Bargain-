@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backwoods Deals</title>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#111a2e;
+      --muted:#8ea0c0;
+      --text:#eef3ff;
+      --accent:#ffcc00;
+      --accent2:#2ee59d;
+      --line:rgba(255,255,255,0.08);
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(180deg, #070b14 0%, #0b1220 60%, #070b14 100%);
+      color: var(--text);
+    }
+
+    header{
+      position: sticky;
+      top:0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 18, 32, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .topbar{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      letter-spacing:0.3px;
+      font-size:18px;
+    }
+    .logo{
+      width:36px;height:36px;
+      border-radius:12px;
+      background: radial-gradient(circle at 30% 30%, var(--accent) 0%, #ff9f00 40%, #2c2c2c 100%);
+      box-shadow: 0 8px 25px rgba(255,204,0,0.18);
+    }
+    .brand small{
+      display:block;
+      font-weight:600;
+      color:var(--muted);
+      letter-spacing:0;
+      font-size:12px;
+      margin-top:2px;
+    }
+
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap:14px;
+      margin-top:14px;
+    }
+
+    .heroCard{
+      background: linear-gradient(180deg, rgba(255,204,0,0.12), rgba(255,204,0,0.03));
+      border: 1px solid rgba(255,204,0,0.22);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .hero h1{
+      margin:0 0 6px 0;
+      font-size:26px;
+      line-height:1.1;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.4;
+    }
+
+    .quickBtns{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .chip{
+      border: 1px solid var(--line);
+      background: rgba(17,26,46,0.75);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      cursor:pointer;
+      transition: 0.15s;
+    }
+    .chip:hover{ transform: translateY(-1px); border-color: rgba(255,255,255,0.18); }
+
+    .sideCard{
+      background: rgba(17,26,46,0.75);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+    }
+
+    .searchRow{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+    }
+    input{
+      flex:1;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.25);
+      color: var(--text);
+      outline:none;
+      font-size: 15px;
+    }
+
+    button{
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent);
+      color: #111;
+      font-weight: 900;
+      cursor:pointer;
+      transition: 0.15s;
+      white-space:nowrap;
+    }
+    button:hover{ transform: translateY(-1px); }
+
+    .filters{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top: 12px;
+    }
+    select{
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.25);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline:none;
+    }
+
+    .checkwrap{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(0,0,0,0.25);
+      user-select:none;
+    }
+    .checkwrap input{ width:auto; }
+
+    .status{
+      margin: 14px 0 10px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .results{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      padding-bottom: 30px;
+    }
+
+    .card{
+      background: rgba(17,26,46,0.8);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow:hidden;
+      box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+      display:flex;
+      flex-direction:column;
+      transition: 0.15s;
+    }
+    .card:hover{ transform: translateY(-2px); border-color: rgba(255,255,255,0.18); }
+
+    .imgwrap{
+      position: relative;
+      height: 185px;
+      background: rgba(0,0,0,0.22);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .thumb{
+      width:100%;
+      height:100%;
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .tagRow{
+      position:absolute;
+      top:10px;
+      left:10px;
+      display:flex;
+      gap:8px;
+    }
+    .tag{
+      font-size: 11px;
+      font-weight: 900;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(255,204,0,0.92);
+      color:#111;
+    }
+    .tag.green{
+      background: rgba(46,229,157,0.92);
+      color:#062012;
+    }
+
+    .pad{
+      padding: 12px 12px 14px;
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .title{
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      height: 36px;
+      overflow:hidden;
+    }
+
+    .prices{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      align-items:baseline;
+    }
+
+    .price{
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+    .meta{
+      font-size: 12px;
+      color: var(--muted);
+      text-align:right;
+    }
+
+    .btn{
+      margin-top:auto;
+      display:block;
+      text-align:center;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: rgba(255,204,0,0.95);
+      color:#111;
+      font-weight: 900;
+      text-decoration:none;
+      transition: 0.15s;
+    }
+    .btn:hover{ opacity:0.92; }
+
+    .footerBlock{
+      margin-top: 20px;
+      border-top: 1px solid var(--line);
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .contactCard{
+      background: rgba(17,26,46,0.75);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .contactCard h3{
+      margin:0 0 6px 0;
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .contactLine{
+      margin: 6px 0;
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+      color: var(--muted);
+    }
+
+    .mailBtn{
+      display:inline-block;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(46,229,157,0.92);
+      color:#052116;
+      font-weight: 900;
+      text-decoration:none;
+      text-align:center;
+    }
+    .mailBtn:hover{ opacity:0.92; }
+
+    @media (max-width: 860px){
+      .hero{ grid-template-columns: 1fr; }
+      .footerBlock{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          Backwoods Deals
+          <small>Find the cheapest hunting & fishing gear fast</small>
+        </div>
+      </div>
+      <div style="color:var(--muted); font-size:12px;">
+        Real listings • Cheapest first
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="hero">
+      <div class="heroCard">
+        <h1>Cheapest Deals Finder 🦌🎣</h1>
+        <p>Search real listings and sort by the lowest total price. The photos are real product pics from the listing.</p>
+
+        <div class="quickBtns">
+          <div class="chip" onclick="quick('spinning reel')">Spinning Reels</div>
+          <div class="chip" onclick="quick('baitcaster reel')">Baitcasters</div>
+          <div class="chip" onclick="quick('bass lures lot')">Bass Lures Lots</div>
+          <div class="chip" onclick="quick('fishing tackle box')">Tackle Boxes</div>
+          <div class="chip" onclick="quick('trail camera')">Trail Cams</div>
+          <div class="chip" onclick="quick('deer grunt call')">Deer Calls</div>
+          <div class="chip" onclick="quick('waders')">Waders</div>
+          <div class="chip" onclick="quick('duck decoys')">Duck Decoys</div>
+        </div>
+      </div>
+
+      <div class="sideCard">
+        <div style="font-weight:900; font-size:16px;">Search</div>
+
+        <div class="searchRow">
+          <input id="query" placeholder="Try: ‘Lew’s baitcaster’, ‘trail cam’, ‘waders’" />
+          <button onclick="runSearch()">Find Deals</button>
+        </div>
+
+        <div class="filters">
+          <select id="maxprice">
+            <option value="">Max Price: Any</option>
+            <option value="25">Under $25</option>
+            <option value="50">Under $50</option>
+            <option value="100">Under $100</option>
+            <option value="200">Under $200</option>
+          </select>
+
+          <select id="sort">
+            <option value="cheap">Sort: Cheapest Total</option>
+            <option value="best">Sort: Best Match</option>
+          </select>
+
+          <div class="checkwrap">
+            <input id="freeship" type="checkbox" />
+            <span style="font-size:14px;">Free shipping only</span>
+          </div>
+        </div>
+
+        <div style="margin-top:10px; color:var(--muted); font-size:12px;">
+          Tip: Search “lot” for bundles (example: “crappie lures lot”).
+        </div>
+      </div>
+    </div>
+
+    <div class="status" id="status">Search something above and it’ll pull real deal listings.</div>
+    <div class="results" id="results"></div>
+
+    <!-- CONTACT + FOOTER -->
+    <div class="footerBlock">
+      <div class="contactCard">
+        <h3>Contact</h3>
+        <div class="contactLine"><span>Owner:</span><span><b style="color:var(--text);">Ryland Luebbert</b></span></div>
+        <div class="contactLine"><span>Business:</span><span>Backwoods Deals</span></div>
+        <div class="contactLine"><span>Support:</span><span>Email me below</span></div>
+
+        <!-- ✅ CHANGE THIS EMAIL TO YOURS -->
+        <a class="mailBtn" href="mailto:youremailhere@gmail.com?subject=Backwoods%20Deals%20Question">
+          Email Ryland
+        </a>
+
+        <div style="margin-top:10px; font-size:12px;">
+          Suggestions? Found a bad price? Hit me up and I’ll fix it.
+        </div>
+      </div>
+
+      <div class="contactCard">
+        <h3>About</h3>
+        <div style="line-height:1.5;">
+          Backwoods Deals searches real online listings and shows the cheapest total price first.
+          Prices can change fast, so always double-check before you buy.
+        </div>
+        <div style="margin-top:10px; font-size:12px;">
+          ⚠️ Add your RapidAPI key in the code where it says <b>PASTE_YOUR_RAPIDAPI_KEY_HERE</b>.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function quick(text) {
+      document.getElementById("query").value = text;
+      runSearch();
+    }
+
+    function moneyNum(s){
+      if(!s) return 0;
+      const n = parseFloat(String(s).replace("$","").replaceAll(",",""));
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    async function runSearch() {
+      const q = document.getElementById("query").value.trim();
+      const maxprice = document.getElementById("maxprice").value;
+      const sort = document.getElementById("sort").value;
+      const freeShipOnly = document.getElementById("freeship").checked;
+
+      if (!q) {
+        document.getElementById("status").textContent = "Type something to search.";
+        return;
+      }
+
+      document.getElementById("status").textContent = "Hunting down the cheapest deals…";
+      document.getElementById("results").innerHTML = "";
+
+      const url = `https://ebay-search-result.p.rapidapi.com/search/${encodeURIComponent(q)}`;
+      const headers = {
+        "X-RapidAPI-Key": "PASTE_YOUR_RAPIDAPI_KEY_HERE",
+        "X-RapidAPI-Host": "ebay-search-result.p.rapidapi.com"
+      };
+
+      try {
+        const res = await fetch(url, { headers });
+        const data = await res.json();
+
+        if (!data || !data.results || data.results.length === 0) {
+          document.getElementById("status").textContent = "No deals found. Try a different search.";
+          return;
+        }
+
+        let items = data.results.map(x => {
+          const price = moneyNum(x.price);
+          let shipping = moneyNum(x.shipping);
+
+          // some listings say "Free shipping"
+          if (String(x.shipping || "").toLowerCase().includes("free")) shipping = 0;
+
+          const total = price + shipping;
+
+          return {
+            title: x.title || "Item",
+            price,
+            shipping,
+            total,
+            link: x.url,
+            image: x.image || ""
+          };
+        });
+
+        // free ship only
+        if (freeShipOnly) {
+          items = items.filter(i => i.shipping === 0);
+        }
+
+        // max price
+        if (maxprice) {
+          items = items.filter(i => i.total <= parseFloat(maxprice));
+        }
+
+        // sort
+        if (sort === "cheap") {
+          items.sort((a, b) => a.total - b.total);
+        }
+
+        document.getElementById("status").textContent =
+          `Found ${items.length} deals for "${q}" — showing cheapest total first.`;
+
+        const resultsDiv = document.getElementById("results");
+
+        items.slice(0, 30).forEach(item => {
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const cheapTag = item.total <= 25 ? `<span class="tag">CHEAP</span>` : "";
+          const shipTag = item.shipping === 0 ? `<span class="tag green">FREE SHIP</span>` : "";
+
+          const imgHTML = item.image
+            ? `<img class="thumb" src="${item.image}" alt="product photo"
+                 onerror="this.style.display='none'; this.parentElement.innerHTML='<div style=\\'color:#8ea0c0;font-weight:800;\\'>No Image</div>';">`
+            : `<div style="color:#8ea0c0;font-weight:800;">No Image</div>`;
+
+          card.innerHTML = `
+            <div class="imgwrap">
+              <div class="tagRow">${cheapTag}${shipTag}</div>
+              ${imgHTML}
+            </div>
+            <div class="pad">
+              <div class="title">${item.title}</div>
+              <div class="prices">
+                <div class="price">$${item.total.toFixed(2)}</div>
+                <div class="meta">$${item.price.toFixed(2)} + $${item.shipping.toFixed(2)} ship</div>
+              </div>
+              <a class="btn" href="${item.link}" target="_blank" rel="noopener">View Deal</a>
+            </div>
+          `;
+
+          resultsDiv.appendChild(card);
+        });
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById("status").textContent =
+          "It couldn’t load deals. Double check the API key and try again.";
+      }
+    }
+
+    document.getElementById("query").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runSearch();
+    });
+  </script>
+</body>
+</html>
